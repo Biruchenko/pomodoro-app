@@ -41,14 +41,15 @@
 											</svg>
 										</div>
 										<div class="timer__count count-timer">
-											<div id="pomodoro-timer" class="count-timer__display active" role="tabpanel" aria-labelledby="pomodoro-mode-btn" data-duration="25:00" aria-live="polite">25:00</div>
-											<div id="short-timer" class="count-timer__display" role="tabpanel" aria-labelledby="short-break-mode-btn" data-duration="5:00" aria-hidden="true" aria-live="off">5:00</div>
-											<div id="long-timer" class="count-timer__display" role="tabpanel" aria-labelledby="long-break-mode-btn" data-duration="15:00" aria-hidden="true" aria-live="off">15:00</div>
+											<div id="pomodoro-timer" class="count-timer__display active" role="timer" aria-labelledby="pomodoro-mode-btn" data-duration="25:00">25:00</div>
+											<div id="short-timer" class="count-timer__display" role="timer" aria-labelledby="short-break-mode-btn" data-duration="5:00" aria-hidden="true">5:00</div>
+											<div id="long-timer" class="count-timer__display" role="timer" aria-labelledby="long-break-mode-btn" data-duration="15:00" aria-hidden="true">15:00</div>
 											<div class="count-timer__controls">
-												<button type="button" class="count-timer__control active" id="start-btn" aria-pressed="false">start</button>
-												<button type="button" class="count-timer__control" id="pause-btn" aria-pressed="false">pause</button>
-												<button type="button" class="count-timer__control" id="restart-btn" aria-pressed="false">restart</button>
+												<button type="button" class="count-timer__control active" id="start-btn">start</button>
+												<button type="button" class="count-timer__control" id="pause-btn">pause</button>
+												<button type="button" class="count-timer__control" id="restart-btn">restart</button>
 											</div>
+											<p class="sr-only" aria-live="polite" id="timer-status"></p>
 										</div>
 									</div>
 								</div>

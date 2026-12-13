@@ -49,7 +49,6 @@
  *   - aria-selected indicates the active mode tab
  *   - aria-controls on buttons, aria-labelledby on panels
  *   - role="progressbar" with aria-valuenow updated as percent changes
- *   - aria-live="polite" on visible timer display, "off" on hidden ones
  *
  * Edge cases handled:
  *  - Switching modes while a timer is running stops that timer first
@@ -73,6 +72,7 @@ export const initTimer = function () {
 	let currentOffset = 0;
 	let targetOffset = 0;
 	let alarmAudio = null;
+	const status = document.getElementById('timer-status');
 
 	const hideAllActiveModes = function () {
 		pomodoroModes.forEach(mode => {
@@ -135,9 +135,9 @@ export const initTimer = function () {
 		pauseTimerBtn.classList.toggle('active', pause);
 		restartTimerBtn.classList.toggle('active', restart);
 
-		startTimerBtn.setAttribute('aria-pressed', start);
-		pauseTimerBtn.setAttribute('aria-pressed', pause);
-		restartTimerBtn.setAttribute('aria-pressed', restart);
+		// startTimerBtn.setAttribute('aria-pressed', start);
+		// pauseTimerBtn.setAttribute('aria-pressed', pause);
+		// restartTimerBtn.setAttribute('aria-pressed', restart);
 	};
 
 	const formatTime = function (minutes, seconds) {
@@ -160,12 +160,20 @@ export const initTimer = function () {
 	};
 
 	const playAlarm = function () {
-		if (document.visibilityState === 'hidden') return;
+		// if (document.visibilityState === 'hidden') return;
 
+		// try {
+		// 	if (!alarmAudio) {
+		// 		alarmAudio = new Audio('./assets/audio/alarm.mp3');
+		// 	}
+		// 	alarmAudio.currentTime = 0;
+		// 	alarmAudio.play().catch(e => {
+		// 		console.warn('Alarm playback blocked:', e);
+		// 	});
+		// } catch (e) {
+		// 	console.warn('Audio not supported:', e);
+		// }
 		try {
-			if (!alarmAudio) {
-				alarmAudio = new Audio('./assets/audio/alarm.mp3');
-			}
 			alarmAudio.currentTime = 0;
 			alarmAudio.play().catch(e => {
 				console.warn('Alarm playback blocked:', e);
@@ -202,6 +210,7 @@ export const initTimer = function () {
 		startTimestamp = Date.now() - timeElapsed;
 
 		setControls(false, true, false);
+		status.textContent = 'Pomodoro started';
 
 		const percent = ((timerDurationInMs - timeElapsed) / timerDurationInMs) * 100;
 		setTimerProgress(Math.max(0, Math.min(100, percent)));
@@ -224,6 +233,7 @@ export const initTimer = function () {
 				setTimerProgress(100);
 				setControls(false, false, true);
 				playAlarm();
+				status.textContent = 'Time is up';
 			} else {
 				const totalSeconds = Math.ceil(timeRemaining / 1000);
 				const minutes = Math.floor(totalSeconds / 60);
@@ -252,6 +262,7 @@ export const initTimer = function () {
 			window.removeEventListener('beforeunload', handleBeforeUnload);
 		}
 		setControls(true, false, false);
+		status.textContent = 'Paused at ' + currentTimer.textContent;
 	};
 
 	const restartTimer = function () {
@@ -307,7 +318,7 @@ export const initTimer = function () {
 			if (targetDisplay) {
 				targetDisplay.classList.add('active');
 				targetDisplay.setAttribute('aria-hidden', 'false');
-				targetDisplay.setAttribute('aria-live', 'polite');
+				// targetDisplay.setAttribute('aria-live', 'polite');
 			}
 
 			// Track active timer for start/pause/stop
@@ -332,6 +343,8 @@ export const initTimer = function () {
 	});
 
 	startTimerBtn.addEventListener('click', () => {
+		alarmAudio ??= new Audio('./assets/audio/alarm.mp3');
+		alarmAudio.load();
 		if (currentTimer) {
 			startTimer(currentTimer);
 		}
