@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png">
+	<title>Frontend Mentor | Pomodoro app</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Kumbh+Sans:wght@700&family=Roboto+Slab:wght@700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+	<link rel="stylesheet" href="./assets/styles/iconfont.css">
+	<link rel="stylesheet" href="./assets/styles/styles.css">
+	<script src="./assets/scripts/app.js" type="module"></script>
+</head>
+
+<body>
+	<a href="#main" class="skip-link sr-only">Skip to main content</a>
+	<div class="wrapper">
+		<header class="header">
+			<h1 class="header__logo">
+				<img src="./assets/images/logo.svg" alt="Pomodoro App">
+			</h1>
+		</header>
+		<main id="main">
+			<div class="pomodoro">
+				<div class="pomodoro__container">
+					<div class="pomodoro__wrapper">
+						<div class="pomodoro__timer timer">
+							<div class="timer__modes" role="tablist">
+								<button type="button" class="timer__mode active" id="pomodoro-mode-btn" role="tab" aria-selected="true" aria-controls="pomodoro-timer">pomodoro</button>
+								<button type="button" class="timer__mode" id="short-break-mode-btn" role="tab" aria-selected="false" aria-controls="short-timer">short break</button>
+								<button type="button" class="timer__mode" id="long-break-mode-btn" role="tab" aria-selected="false" aria-controls="long-timer">long break</button>
+							</div>
+							<div class="timer__body">
+								<div class="timer__inner">
+									<div class="timer__wrap">
+										<div class="timer__progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Session progress">
+											<svg class="timer__progress-ring" viewBox="0 0 339 339" aria-hidden="true">
+												<circle cx="169.5" cy="169.5" r="164" class="timer__progress-ring-fill" />
+											</svg>
+										</div>
+										<div class="timer__count count-timer">
+											<div id="pomodoro-timer" class="count-timer__display active" role="tabpanel" aria-labelledby="pomodoro-mode-btn" data-duration="25:00" aria-live="polite">25:00</div>
+											<div id="short-timer" class="count-timer__display" role="tabpanel" aria-labelledby="short-break-mode-btn" data-duration="5:00" aria-hidden="true" aria-live="off">5:00</div>
+											<div id="long-timer" class="count-timer__display" role="tabpanel" aria-labelledby="long-break-mode-btn" data-duration="15:00" aria-hidden="true" aria-live="off">15:00</div>
+											<div class="count-timer__controls">
+												<button type="button" class="count-timer__control active" id="start-btn" aria-pressed="false">start</button>
+												<button type="button" class="count-timer__control" id="pause-btn" aria-pressed="false">pause</button>
+												<button type="button" class="count-timer__control" id="restart-btn" aria-pressed="false">restart</button>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="pomodoro__settings settings">
+							<button type="button" class="settings__button" id="settings-btn" aria-label="Set up settings for pomodoro">
+								<span class="settings__button-icon icon-settings" aria-hidden="true"></span>
+							</button>
+							<dialog class="settings__popup" id="settings-popup" aria-labelledby="settings-title">
+								<form action="" method="dialog" class="settings__form">
+									<div class="settings__header">
+										<h2 class="settings__title" id="settings-title">Settings</h2>
+										<button type="button" class="settings__close-btn" id="settings-close-btn" aria-label="Close settings">
+											<span class="settings__close-btn-icon icon-close" aria-hidden="true"></span>
+										</button>
+									</div>
+									<div class="settings__items">
+										<div class="settings__item item-settings item-settings--time">
+											<h3 class="item-settings__title">TIME (MINUTES)</h3>
+											<div class="item-settings__fieldsets">
+												<fieldset class="item-settings__fieldset">
+													<label for="pomodoro-time-input" class="item-settings__label">pomodoro</label>
+													<div class="item-settings__number-input-wrap">
+														<input type="number" name="pomodoro-time-input" id="pomodoro-time-input" class="item-settings__number-input" placeholder="25" min="1" max="120" aria-valuemin="1" aria-valuemax="120">
+														<div class="item-settings__number-input-btns">
+															<button class="item-settings__number-input-btn" type="button" aria-label="Increase time" aria-controls="pomodoro-time-input">
+																<span class="item-settings__number-input-btn-icon icon-arrow-up" aria-hidden="true"></span>
+															</button>
+															<button class="item-settings__number-input-btn" type="button" aria-label="Decrease time" aria-controls="pomodoro-time-input">
+																<span class="item-settings__number-input-btn-icon icon-arrow-down" aria-hidden="true"></span>
+															</button>
+														</div>
+													</div>
+												</fieldset>
+												<fieldset class="item-settings__fieldset">
+													<label for="short-break-time-input" class="item-settings__label">short break</label>
+													<div class="item-settings__number-input-wrap">
+														<input type="number" name="short-break-time-input" id="short-break-time-input" class="item-settings__number-input" placeholder="5" min="1" max="120" aria-valuemin="1" aria-valuemax="120">
+														<div class="item-settings__number-input-btns">
+															<button class="item-settings__number-input-btn" type="button" aria-label="Increase time" aria-controls="short-break-time-input">
+																<span class="item-settings__number-input-btn-icon icon-arrow-up" aria-hidden="true"></span>
+															</button>
+															<button class="item-settings__number-input-btn" type="button" aria-label="Decrease time" aria-controls="short-break-time-input">
+																<span class="item-settings__number-input-btn-icon icon-arrow-down" aria-hidden="true"></span>
+															</button>
+														</div>
+													</div>
+												</fieldset>
+												<fieldset class="item-settings__fieldset">
+													<label for="long-break-time-input" class="item-settings__label">long break</label>
+													<div class="item-settings__number-input-wrap">
+														<input type="number" name="long-break-time-input" id="long-break-time-input" class="item-settings__number-input" placeholder="15" min="1" max="120" aria-valuemin="1" aria-valuemax="120">
+														<div class="item-settings__number-input-btns">
+															<button class="item-settings__number-input-btn" id="icrease-time-btn" type="button" aria-label="Increase time" aria-controls="long-break-time-input">
+																<span class="item-settings__number-input-btn-icon icon-arrow-up" aria-hidden="true"></span>
+															</button>
+															<button class="item-settings__number-input-btn" id="decrease-time-btn" type="button" aria-label="Decrease time" aria-controls="long-break-time-input">
+																<span class="item-settings__number-input-btn-icon icon-arrow-down" aria-hidden="true"></span>
+															</button>
+														</div>
+													</div>
+												</fieldset>
+											</div>
+										</div>
+										<div class="settings__item item-settings item-settings--font">
+											<h3 class="item-settings__title">FONT</h3>
+											<div class="item-settings__options">
+												<button type="button" class="item-settings__option item-settings__option--font active" data-font="sans" aria-label="Sans serif font"><span>Aa</span></button>
+												<button type="button" class="item-settings__option item-settings__option--font" data-font="serif" aria-label="Serif font"><span>Aa</span></button>
+												<button type="button" class="item-settings__option item-settings__option--font" data-font="mono" aria-label="Mono font"><span>Aa</span></button>
+											</div>
+										</div>
+										<div class="settings__item item-settings item-settings--color">
+											<h3 class="item-settings__title">COLOR</h3>
+											<div class="item-settings__options">
+												<button type="button" class="item-settings__option item-settings__option--color active" data-color="red" aria-label="Red Color"><span></span></button>
+												<button type="button" class="item-settings__option item-settings__option--color" data-color="cyan" aria-label="Cyan Color"><span></span></button>
+												<button type="button" class="item-settings__option item-settings__option--color" data-color="purple" aria-label="Purple Color"><span></span></button>
+											</div>
+										</div>
+									</div>
+									<button type="submit" class="settings__apply-btn">Apply</button>
+								</form>
+							</dialog>
+						</div>
+					</div>
+				</div>
+			</div>
+		</main>
+		<footer>
+			<div class="attribution"> Challenge by <a href="https://www.frontendmentor.io?ref=challenge" target="_blank" rel="noopener noreferrer"> Frontend Mentor</a>. </div>
+		</footer>
+	</div>
+</body>
+
+</html>
