@@ -17,7 +17,7 @@ This is a simple pomodoro app, where users can:
 
 ### Links
 
-<!-- Add live link -->
+- https://biruchenko.github.io/pomodoro-app/
 
 ### Built with
 
